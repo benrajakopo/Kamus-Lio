@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kamus Lio — Lio Language Dictionary</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --earth:    #3D2B1F;
+    --woven:    #7C4A2D;
+    --ikat:     #C4873A;
+    --sand:     #F0E6D3;
+    --mist:     #F8F4EE;
+    --leaf:     #4A6741;
+    --ink:      #1C1410;
+    --mid:      #7A6858;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--mist);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--earth);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  }
+
+  .logo {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .logo-lio {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--sand);
+    letter-spacing: 0.04em;
+  }
+
+  .logo-sub {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--ikat);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .btn {
+    padding: 0.45rem 1.1rem;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--sand);
+    border: 1px solid rgba(240,230,211,0.35);
+  }
+  .btn-ghost:hover { background: rgba(240,230,211,0.1); }
+
+  .btn-primary {
+    background: var(--ikat);
+    color: white;
+  }
+  .btn-primary:hover { background: #d4953f; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--earth);
+    padding: 3.5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 18px,
+      rgba(196,135,58,0.07) 18px,
+      rgba(196,135,58,0.07) 20px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 18px,
+      rgba(196,135,58,0.07) 18px,
+      rgba(196,135,58,0.07) 20px
+    );
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ikat);
+    margin-bottom: 0.75rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 3.8rem);
+    color: var(--sand);
+    line-height: 1.12;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--ikat);
+  }
+
+  .hero-tagline {
+    font-size: 1rem;
+    color: rgba(240,230,211,0.65);
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  /* ── SEARCH ── */
+  .search-wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .search-wrap input {
+    width: 100%;
+    padding: 1rem 1.25rem 1rem 3.2rem;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    font-size: 1.05rem;
+    font-family: 'Inter', sans-serif;
+    background: var(--mist);
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-wrap input:focus { border-color: var(--ikat); }
+
+  .search-wrap input::placeholder { color: var(--mid); }
+
+  .search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--mid);
+    pointer-events: none;
+  }
+
+  .search-lang-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+  }
+
+  .lang-btn {
+    padding: 0.3rem 0.85rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid rgba(240,230,211,0.3);
+    background: transparent;
+    color: rgba(240,230,211,0.6);
+    transition: all 0.15s;
+  }
+
+  .lang-btn.active {
+    background: var(--ikat);
+    border-color: var(--ikat);
+    color: white;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--woven);
+    padding: 0.75rem 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+  }
+
+  .stat {
+    text-align: center;
+    color: var(--sand);
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    display: block;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(240,230,211,0.55);
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    position: sticky;
+    top: 80px;
+  }
+
+  .sidebar-section {
+    margin-bottom: 1.75rem;
+  }
+
+  .sidebar-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 0.6rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid rgba(124,74,45,0.2);
+  }
+
+  .alpha-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 3px;
+  }
+
+  .alpha-btn {
+    padding: 0.35rem 0;
+    text-align: center;
+    border-radius: 3px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--woven);
+    transition: all 0.12s;
+  }
+
+  .alpha-btn:hover, .alpha-btn.active {
+    background: var(--woven);
+    color: white;
+  }
+
+  .pos-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pos-btn {
+    padding: 0.4rem 0.7rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--woven);
+    text-align: left;
+    transition: all 0.12s;
+    font-weight: 400;
+  }
+
+  .pos-btn:hover, .pos-btn.active {
+    background: rgba(124,74,45,0.12);
+    font-weight: 500;
+  }
+
+  /* ── WORD LIST ── */
+  .words-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+
+  .words-count {
+    font-size: 0.82rem;
+    color: var(--mid);
+  }
+
+  .sort-select {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid rgba(124,74,45,0.25);
+    border-radius: 4px;
+    background: white;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .word-card {
+    background: white;
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 0.75rem;
+    border: 1px solid rgba(124,74,45,0.1);
+    cursor: pointer;
+    transition: all 0.15s;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem;
+    align-items: start;
+  }
+
+  .word-card:hover {
+    border-color: var(--ikat);
+    box-shadow: 0 3px 14px rgba(196,135,58,0.12);
+    transform: translateY(-1px);
+  }
+
+  .word-card.expanded {
+    border-color: var(--woven);
+    box-shadow: 0 4px 18px rgba(61,43,31,0.1);
+  }
+
+  .word-lio {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--earth);
+    line-height: 1.1;
+  }
+
+  .word-ipa {
+    font-size: 0.78rem;
+    color: var(--mid);
+    font-style: italic;
+    margin-top: 0.1rem;
+    font-family: 'Noto Serif', serif;
+  }
+
+  .word-pos {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: 3px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .pos-noun     { background: #EEF4EC; color: #3A5C37; }
+  .pos-verb     { background: #EEF0F9; color: #3A3F6F; }
+  .pos-adj      { background: #F9EEF0; color: #6F3A41; }
+  .pos-adv      { background: #F5F0E8; color: #6B5A2E; }
+  .pos-phrase   { background: #EDF6F6; color: #2E5F5F; }
+
+  .word-en {
+    font-size: 0.95rem;
+    color: var(--ink);
+    margin-top: 0.4rem;
+  }
+
+  .word-actions {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(124,74,45,0.08);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.12s;
+    color: var(--woven);
+  }
+
+  .icon-btn:hover { background: rgba(124,74,45,0.2); }
+  .icon-btn.playing { background: var(--ikat); color: white; }
+
+  /* ── EXPANDED CARD ── */
+  .word-detail {
+    display: none;
+    grid-column: 1 / -1;
+    padding-top: 1rem;
+    margin-top: 0.75rem;
+    border-top: 1px solid rgba(124,74,45,0.12);
+  }
+
+  .word-card.expanded .word-detail { display: block; }
+
+  .detail-section {
+    margin-bottom: 1rem;
+  }
+
+  .detail-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 0.35rem;
+  }
+
+  .detail-text {
+    font-size: 0.9rem;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .example-lio {
+    font-family: 'Noto Serif', serif;
+    font-style: italic;
+    color: var(--earth);
+    font-size: 0.92rem;
+  }
+
+  .example-en {
+    font-size: 0.85rem;
+    color: var(--mid);
+    margin-top: 0.15rem;
+  }
+
+  .related-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .related-tag {
+    padding: 0.2rem 0.65rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    background: var(--sand);
+    color: var(--woven);
+    cursor: pointer;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.12s;
+  }
+
+  .related-tag:hover { background: rgba(196,135,58,0.25); }
+
+  /* ── ADD WORD MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(28,20,16,0.65);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: 10px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  .modal h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--earth);
+    margin-bottom: 0.25rem;
+  }
+
+  .modal-sub {
+    font-size: 0.83rem;
+    color: var(--mid);
+    margin-bottom: 1.75rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.15rem;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--woven);
+    margin-bottom: 0.4rem;
+  }
+
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    border: 1.5px solid rgba(124,74,45,0.25);
+    border-radius: 5px;
+    font-size: 0.92rem;
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    background: var(--mist);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--ikat);
+    background: white;
+  }
+
+  .form-textarea { resize: vertical; min-height: 80px; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .audio-upload {
+    border: 2px dashed rgba(124,74,45,0.25);
+    border-radius: 5px;
+    padding: 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+
+  .audio-upload:hover { border-color: var(--ikat); }
+
+  .audio-upload-text {
+    font-size: 0.82rem;
+    color: var(--mid);
+  }
+
+  .audio-upload-text strong { color: var(--woven); }
+
+  .modal-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(124,74,45,0.12);
+  }
+
+  .close-modal {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--mid);
+    font-size: 1.3rem;
+    line-height: 1;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(4rem);
+    background: var(--earth);
+    color: var(--sand);
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    z-index: 999;
+    transition: transform 0.3s;
+    pointer-events: none;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--mid);
+  }
+
+  .empty-state svg { opacity: 0.3; margin-bottom: 1rem; }
+  .empty-state p { font-size: 0.95rem; }
+  .empty-state strong { color: var(--woven); }
+
+  /* ── AUDIO WAVE ── */
+  .audio-wave {
+    display: inline-flex;
+    gap: 2px;
+    align-items: center;
+    height: 16px;
+  }
+
+  .audio-wave span {
+    display: block;
+    width: 3px;
+    background: currentColor;
+    border-radius: 2px;
+    animation: wave 0.8s ease-in-out infinite;
+  }
+
+  .audio-wave span:nth-child(1) { height: 6px;  animation-delay: 0s; }
+  .audio-wave span:nth-child(2) { height: 12px; animation-delay: 0.1s; }
+  .audio-wave span:nth-child(3) { height: 16px; animation-delay: 0.2s; }
+  .audio-wave span:nth-child(4) { height: 10px; animation-delay: 0.3s; }
+  .audio-wave span:nth-child(5) { height: 6px;  animation-delay: 0.4s; }
+
+  @keyframes wave {
+    0%, 100% { transform: scaleY(0.5); }
+    50%       { transform: scaleY(1); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .main { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+    .stats-bar { gap: 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero { padding: 2.5rem 1.25rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <span class="logo-lio">Kamus Lio</span>
+    <span class="logo-sub">Bahasa Lio · Flores</span>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-ghost" onclick="openModal()">+ Add Word</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">Language Preservation · Ende, Flores, Indonesia</p>
+  <h1>The Living Dictionary<br>of <em>Bahasa Lio</em></h1>
+  <p class="hero-tagline">A community effort to document, preserve, and celebrate the Lio language.</p>
+
+  <div class="search-wrap">
+    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+    </svg>
+    <input type="text" id="searchInput" placeholder="Search in Lio or English…" oninput="filterWords()" />
+  </div>
+
+  <div class="search-lang-toggle">
+    <button class="lang-btn active" onclick="setSearchLang('both', this)">Both</button>
+    <button class="lang-btn" onclick="setSearchLang('lio', this)">Lio → English</button>
+    <button class="lang-btn" onclick="setSearchLang('en', this)">English → Lio</button>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-num" id="totalCount">12</span>
+    <span class="stat-label">Words documented</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num" id="audioCount">7</span>
+    <span class="stat-label">With audio</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">5</span>
+    <span class="stat-label">Contributors</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Browse A–Z</div>
+      <div class="alpha-grid" id="alphaGrid"></div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Part of Speech</div>
+      <div class="pos-filters">
+        <button class="pos-btn active" onclick="filterPos('all', this)">All</button>
+        <button class="pos-btn" onclick="filterPos('noun', this)">Noun</button>
+        <button class="pos-btn" onclick="filterPos('verb', this)">Verb</button>
+        <button class="pos-btn" onclick="filterPos('adjective', this)">Adjective</button>
+        <button class="pos-btn" onclick="filterPos('adverb', this)">Adverb</button>
+        <button class="pos-btn" onclick="filterPos('phrase', this)">Phrase / Idiom</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- WORDS PANEL -->
+  <main>
+    <div class="words-header">
+      <span class="words-count" id="wordsCount">Showing all 12 entries</span>
+      <select class="sort-select" onchange="sortWords(this.value)">
+        <option value="az">A → Z (Lio)</option>
+        <option value="za">Z → A (Lio)</option>
+        <option value="newest">Newest first</option>
+      </select>
+    </div>
+    <div id="wordList"></div>
+  </main>
+</div>
+
+<!-- ADD WORD MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <button class="close-modal" onclick="closeModal()">✕</button>
+    <h2>Add a Word</h2>
+    <p class="modal-sub">Help grow the Lio dictionary. Your contribution will be reviewed before publishing.</p>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Lio Word *</label>
+        <input type="text" class="form-input" id="newLio" placeholder="e.g. mosa" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">IPA Pronunciation</label>
+        <input type="text" class="form-input" id="newIpa" placeholder="e.g. /mɔˈsa/" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">English Meaning *</label>
+        <input type="text" class="form-input" id="newEn" placeholder="e.g. mountain" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Part of Speech *</label>
+        <select class="form-select" id="newPos">
+          <option value="noun">Noun</option>
+          <option value="verb">Verb</option>
+          <option value="adjective">Adjective</option>
+          <option value="adverb">Adverb</option>
+          <option value="phrase">Phrase / Idiom</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Indonesian (Bahasa) Meaning</label>
+      <input type="text" class="form-input" id="newId" placeholder="e.g. gunung" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Example Sentence (Lio)</label>
+      <textarea class="form-textarea" id="newExLio" placeholder="e.g. Ine mosa éo wi…"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Example Translation (English)</label>
+      <textarea class="form-textarea" id="newExEn" placeholder="e.g. The mountain is very tall…"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Audio Pronunciation</label>
+      <div class="audio-upload" onclick="document.getElementById('audioFile').click()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7C4A2D" stroke-width="1.5" style="margin-bottom:0.4rem">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/>
+        </svg>
+        <p class="audio-upload-text"><strong>Click to upload audio</strong><br>.mp3, .wav, .ogg — max 5MB</p>
+        <input type="file" id="audioFile" accept="audio/*" style="display:none" onchange="handleAudioUpload(this)" />
+      </div>
+      <p id="audioFileName" style="font-size:0.78rem;color:var(--leaf);margin-top:0.4rem;display:none;"></p>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Notes / Cultural Context</label>
+      <textarea class="form-textarea" id="newNotes" placeholder="Any cultural context, usage notes, or regional variations…"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Your Name (optional)</label>
+      <input type="text" class="form-input" id="newContrib" placeholder="e.g. Maria Sako" />
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-ghost" style="color:var(--mid);border-color:rgba(0,0,0,0.15)" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="submitWord()">Submit Word</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── SEED DATA ──
+let words = [
+  {
+    id: 1,
+    lio: "mosa",
+    ipa: "/ˈmɔsa/",
+    en: "mountain; hill",
+    id_: "gunung",
+    pos: "noun",
+    example_lio: "Mosa éo wi ana ko.",
+    example_en: "That mountain is very tall.",
+    notes: "Often used in oral poetry to symbolise strength and permanence.",
+    audio: true,
+    contributor: "Yohanes Dua",
+    date: new Date("2025-01-10"),
+    related: ["éo", "tana"]
+  },
+  {
+    id: 2,
+    lio: "nggua",
+    ipa: "/ŋˈɡua/",
+    en: "sea; ocean",
+    id_: "laut",
+    pos: "noun",
+    example_lio: "Nggua koré ana ngé.",
+    example_en: "The sea is wide and deep.",
+    notes: "Lio communities along the southern coast of Flores use this term extensively in fishing ceremonies.",
+    audio: true,
+    contributor: "Maria Sako",
+    date: new Date("2025-01-12"),
+    related: ["wai", "ika"]
+  },
+  {
+    id: 3,
+    lio: "wai",
+    ipa: "/wai/",
+    en: "water; river",
+    id_: "air; sungai",
+    pos: "noun",
+    example_lio: "Wai ana nggéo mosa.",
+    example_en: "The river flows down the mountain.",
+    notes: "Also used metaphorically for life and lineage ('wai ata' = bloodline).",
+    audio: true,
+    contributor: "Yohanes Dua",
+    date: new Date("2025-01-15"),
+    related: ["nggua", "mosa"]
+  },
+  {
+    id: 4,
+    lio: "ika",
+    ipa: "/ˈika/",
+    en: "fish",
+    id_: "ikan",
+    pos: "noun",
+    example_lio: "Ita léo ika di nggua.",
+    example_en: "We catch fish in the sea.",
+    notes: "",
+    audio: true,
+    contributor: "Petrus Wera",
+    date: new Date("2025-02-01"),
+    related: ["nggua", "léo"]
+  },
+  {
+    id: 5,
+    lio: "léo",
+    ipa: "/ˈlɛɔ/",
+    en: "to catch; to take",
+    id_: "tangkap; ambil",
+    pos: "verb",
+    example_lio: "Ata léo wawi pu'u.",
+    example_en: "The man caught the pig.",
+    notes: "Can be used for both physical catching and metaphorical 'understanding'.",
+    audio: true,
+    contributor: "Maria Sako",
+    date: new Date("2025-02-03"),
+    related: ["wawi", "ata"]
+  },
+  {
+    id: 6,
+    lio: "éo",
+    ipa: "/ˈɛɔ/",
+    en: "big; large; tall",
+    id_: "besar; tinggi",
+    pos: "adjective",
+    example_lio: "Mosa éo ana ko nggéo.",
+    example_en: "The big mountain stands tall.",
+    notes: "Precedes or follows the noun depending on dialect region.",
+    audio: false,
+    contributor: "Anna Boro",
+    date: new Date("2025-02-10"),
+    related: ["mosa", "ngé"]
+  },
+  {
+    id: 7,
+    lio: "ata",
+    ipa: "/ˈata/",
+    en: "person; human; man",
+    id_: "orang; manusia",
+    pos: "noun",
+    example_lio: "Ata éo ana tua.",
+    example_en: "That big man is old.",
+    notes: "Ata can be combined with descriptors: 'ata tua' (elder), 'ata kéca' (child).",
+    audio: true,
+    contributor: "Petrus Wera",
+    date: new Date("2025-02-18"),
+    related: ["kéca", "tua"]
+  },
+  {
+    id: 8,
+    lio: "tana",
+    ipa: "/ˈtana/",
+    en: "land; earth; soil",
+    id_: "tanah",
+    pos: "noun",
+    example_lio: "Tana ité ana ko.",
+    example_en: "Our land is good.",
+    notes: "Sacred concept in Lio cosmology — the earth is considered the mother of all life.",
+    audio: false,
+    contributor: "Yohanes Dua",
+    date: new Date("2025-03-01"),
+    related: ["mosa", "wai"]
+  },
+  {
+    id: 9,
+    lio: "kéca",
+    ipa: "/ˈkɛt͡ʃa/",
+    en: "child; young one",
+    id_: "anak; kecil",
+    pos: "noun",
+    example_lio: "Kéca ana ngée ko.",
+    example_en: "The child runs well.",
+    notes: "",
+    audio: false,
+    contributor: "Anna Boro",
+    date: new Date("2025-03-05"),
+    related: ["ata", "tua"]
+  },
+  {
+    id: 10,
+    lio: "wawi",
+    ipa: "/ˈwawi/",
+    en: "pig",
+    id_: "babi",
+    pos: "noun",
+    example_lio: "Wawi ana ko tuka.",
+    example_en: "The pig is fat.",
+    notes: "Pigs hold ceremonial significance in Lio culture, central to feasts and bride-price negotiations.",
+    audio: true,
+    contributor: "Petrus Wera",
+    date: new Date("2025-03-12"),
+    related: ["léo", "ata"]
+  },
+  {
+    id: 11,
+    lio: "ngée",
+    ipa: "/ˈŋɛɛ/",
+    en: "to run; to move quickly",
+    id_: "lari; berlari",
+    pos: "verb",
+    example_lio: "Kéca ana ngée wi.",
+    example_en: "The children run fast.",
+    notes: "",
+    audio: false,
+    contributor: "Maria Sako",
+    date: new Date("2025-03-20"),
+    related: ["kéca", "wi"]
+  },
+  {
+    id: 12,
+    lio: "tuka ité",
+    ipa: "/ˈtuka ˈitɛ/",
+    en: "our abundance; we are full",
+    id_: "kita kenyang; berkecukupan",
+    pos: "phrase",
+    example_lio: "Pé tuka ité — kami nggu mosa.",
+    example_en: "We are full — we came from the mountain.",
+    notes: "A traditional blessing phrase spoken before communal meals.",
+    audio: true,
+    contributor: "Anna Boro",
+    date: new Date("2025-04-01"),
+    related: ["ata", "tana"]
+  }
+];
+
+let activeAlpha = null;
+let activePOS = 'all';
+let searchLang = 'both';
+let audioEl = null;
+let playingId = null;
+
+// ── INIT ──
+function init() {
+  buildAlphaGrid();
+  renderWords();
+}
+
+function buildAlphaGrid() {
+  const letters = 'ABDEFGHIKLMNOPRSTUW'.split('');
+  const grid = document.getElementById('alphaGrid');
+  grid.innerHTML = '';
+  letters.forEach(l => {
+    const b = document.createElement('button');
+    b.className = 'alpha-btn';
+    b.textContent = l;
+    b.onclick = () => filterAlpha(l, b);
+    grid.appendChild(b);
+  });
+}
+
+// ── FILTER / SORT ──
+function setSearchLang(lang, btn) {
+  searchLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filterWords();
+}
+
+function filterAlpha(letter, btn) {
+  if (activeAlpha === letter) {
+    activeAlpha = null;
+    document.querySelectorAll('.alpha-btn').forEach(b => b.classList.remove('active'));
+  } else {
+    activeAlpha = letter;
+    document.querySelectorAll('.alpha-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  filterWords();
+}
+
+function filterPos(pos, btn) {
+  activePOS = pos;
+  document.querySelectorAll('.pos-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filterWords();
+}
+
+function filterWords() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  let filtered = words.filter(w => {
+    const matchAlpha = !activeAlpha || w.lio.toUpperCase().startsWith(activeAlpha);
+    const matchPOS = activePOS === 'all' || w.pos === activePOS;
+    let matchQ = true;
+    if (q) {
+      if (searchLang === 'lio') matchQ = w.lio.toLowerCase().includes(q);
+      else if (searchLang === 'en') matchQ = w.en.toLowerCase().includes(q);
+      else matchQ = w.lio.toLowerCase().includes(q) || w.en.toLowerCase().includes(q) || (w.id_ && w.id_.toLowerCase().includes(q));
+    }
+    return matchAlpha && matchPOS && matchQ;
+  });
+  renderWords(filtered);
+}
+
+function sortWords(val) {
+  if (val === 'az') words.sort((a,b) => a.lio.localeCompare(b.lio));
+  if (val === 'za') words.sort((a,b) => b.lio.localeCompare(a.lio));
+  if (val === 'newest') words.sort((a,b) => b.date - a.date);
+  filterWords();
+}
+
+// ── RENDER ──
+function renderWords(list) {
+  if (!list) {
+    list = [...words].sort((a,b) => a.lio.localeCompare(b.lio));
+  }
+  const container = document.getElementById('wordList');
+  document.getElementById('wordsCount').textContent =
+    `Showing ${list.length} of ${words.length} ${list.length === 1 ? 'entry' : 'entries'}`;
+  document.getElementById('totalCount').textContent = words.length;
+  document.getElementById('audioCount').textContent = words.filter(w => w.audio).length;
+
+  if (list.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#7C4A2D" stroke-width="1.5">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <p>No words found for <strong>"${document.getElementById('searchInput').value}"</strong>.<br>
+        Want to <button class="related-tag" onclick="openModal()" style="margin-top:0.5rem">add it</button>?</p>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = list.map(w => {
+    const posClass = { noun:'pos-noun', verb:'pos-verb', adjective:'pos-adj', adverb:'pos-adv', phrase:'pos-phrase' }[w.pos] || 'pos-noun';
+    const related = w.related && w.related.length
+      ? `<div class="detail-section">
+           <div class="detail-label">Related Words</div>
+           <div class="related-tags">${w.related.map(r => `<button class="related-tag" onclick="searchRelated('${r}')">${r}</button>`).join('')}</div>
+         </div>` : '';
+
+    const example = w.example_lio
+      ? `<div class="detail-section">
+           <div class="detail-label">Example</div>
+           <p class="example-lio">"${w.example_lio}"</p>
+           <p class="example-en">${w.example_en}</p>
+         </div>` : '';
+
+    const notes = w.notes
+      ? `<div class="detail-section">
+           <div class="detail-label">Notes</div>
+           <p class="detail-text">${w.notes}</p>
+         </div>` : '';
+
+    const idMeaning = w.id_
+      ? `<div class="detail-section">
+           <div class="detail-label">Indonesian (Bahasa)</div>
+           <p class="detail-text">${w.id_}</p>
+         </div>` : '';
+
+    const audioBtn = w.audio
+      ? `<button class="icon-btn" id="play-${w.id}" onclick="toggleAudio(${w.id}, event)" title="Play pronunciation">
+           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+         </button>` : '';
+
+    return `
+      <div class="word-card" id="card-${w.id}" onclick="toggleCard(${w.id})">
+        <div>
+          <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+            <span class="word-lio">${w.lio}</span>
+            <span class="word-pos ${posClass}">${w.pos}</span>
+          </div>
+          ${w.ipa ? `<div class="word-ipa">${w.ipa}</div>` : ''}
+          <div class="word-en">${w.en}</div>
+        </div>
+        <div class="word-actions" onclick="event.stopPropagation()">
+          ${audioBtn}
+        </div>
+        <div class="word-detail">
+          ${idMeaning}
+          ${example}
+          ${notes}
+          ${related}
+          ${w.contributor ? `<div style="font-size:0.72rem;color:var(--mid);margin-top:0.5rem;">Added by ${w.contributor}</div>` : ''}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function toggleCard(id) {
+  const card = document.getElementById(`card-${id}`);
+  card.classList.toggle('expanded');
+}
+
+function searchRelated(term) {
+  document.getElementById('searchInput').value = term;
+  filterWords();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── AUDIO (simulated) ──
+function toggleAudio(id, e) {
+  e.stopPropagation();
+  const btn = document.getElementById(`play-${id}`);
+
+  if (playingId === id) {
+    stopAudio();
+    return;
+  }
+
+  stopAudio();
+  playingId = id;
+  btn.classList.add('playing');
+  btn.innerHTML = `<div class="audio-wave"><span></span><span></span><span></span><span></span><span></span></div>`;
+  btn.title = "Playing…";
+
+  // Simulate 2s playback
+  setTimeout(() => {
+    if (playingId === id) stopAudio();
+  }, 2000);
+}
+
+function stopAudio() {
+  if (playingId) {
+    const btn = document.getElementById(`play-${playingId}`);
+    if (btn) {
+      btn.classList.remove('playing');
+      btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>`;
+      btn.title = "Play pronunciation";
+    }
+    playingId = null;
+  }
+}
+
+// ── MODAL ──
+function openModal() {
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+function handleAudioUpload(input) {
+  if (input.files && input.files[0]) {
+    const el = document.getElementById('audioFileName');
+    el.textContent = '✓ ' + input.files[0].name;
+    el.style.display = 'block';
+  }
+}
+
+function submitWord() {
+  const lio = document.getElementById('newLio').value.trim();
+  const en  = document.getElementById('newEn').value.trim();
+  const pos = document.getElementById('newPos').value;
+
+  if (!lio || !en) {
+    showToast('Please fill in the Lio word and English meaning.');
+    return;
+  }
+
+  const newWord = {
+    id: Date.now(),
+    lio,
+    ipa: document.getElementById('newIpa').value.trim(),
+    en,
+    id_: document.getElementById('newId').value.trim(),
+    pos,
+    example_lio: document.getElementById('newExLio').value.trim(),
+    example_en:  document.getElementById('newExEn').value.trim(),
+    notes: document.getElementById('newNotes').value.trim(),
+    audio: !!document.getElementById('audioFile').files.length,
+    contributor: document.getElementById('newContrib').value.trim() || 'Anonymous',
+    date: new Date(),
+    related: []
+  };
+
+  words.push(newWord);
+  words.sort((a,b) => a.lio.localeCompare(b.lio));
+
+  closeModal();
+  filterWords();
+  showToast('Word submitted — thank you for contributing!');
+
+  // Reset form
+  ['newLio','newIpa','newEn','newId','newExLio','newExEn','newNotes','newContrib'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('audioFileName').style.display = 'none';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+init();
+</script>
+</body>
+</html>
