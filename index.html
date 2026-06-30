@@ -845,184 +845,43 @@
 // ── SEED DATA ──
 let words = [
   {
-    id: 1,
-    lio: "mosa",
-    ipa: "/ˈmɔsa/",
-    en: "mountain; hill",
-    id_: "gunung",
-    pos: "noun",
-    example_lio: "Mosa éo wi ana ko.",
-    example_en: "That mountain is very tall.",
-    notes: "Often used in oral poetry to symbolise strength and permanence.",
-    audio: true,
-    contributor: "Yohanes Dua",
-    date: new Date("2025-01-10"),
-    related: ["éo", "tana"]
+    "id": 1,
+    "lio": "ale",
+    "ipa": "/ale/",
+    "en": "asking;",
+    "id_": "bertanya",
+    "pos": "noun",
+    "example_lio": "ale naja kai",
+    "example_en": "ask his name",
+    "notes": "Often used in oral poetry to symbolise strength.",
+    "audio_file": "audio/ale.m4a",
+    "contributor": "Alexia Patricia Moni"
   },
   {
-    id: 2,
-    lio: "nggua",
-    ipa: "/ŋˈɡua/",
-    en: "sea; ocean",
-    id_: "laut",
-    pos: "noun",
-    example_lio: "Nggua koré ana ngé.",
-    example_en: "The sea is wide and deep.",
-    notes: "Lio communities along the southern coast of Flores use this term extensively in fishing ceremonies.",
-    audio: true,
-    contributor: "Maria Sako",
-    date: new Date("2025-01-12"),
-    related: ["wai", "ika"]
+    "id": 2,
+    "lio": "nggua",
+    "ipa": "/ŋˈɡua/",
+    "en": "sea; ocean",
+    "id_": "laut",
+    "pos": "noun",
+    "example_lio": "Nggua koré ana ngé.",
+    "example_en": "The sea is wide and deep.",
+    "notes": "Used in fishing ceremonies by coastal Lio communities.",
+    "audio_file": "nggua_maria_2025.mp3",
+    "contributor": "Maria Sako"
   },
   {
-    id: 3,
-    lio: "wai",
-    ipa: "/wai/",
-    en: "water; river",
-    id_: "air; sungai",
-    pos: "noun",
-    example_lio: "Wai ana nggéo mosa.",
-    example_en: "The river flows down the mountain.",
-    notes: "Also used metaphorically for life and lineage ('wai ata' = bloodline).",
-    audio: true,
-    contributor: "Yohanes Dua",
-    date: new Date("2025-01-15"),
-    related: ["nggua", "mosa"]
-  },
-  {
-    id: 4,
-    lio: "ika",
-    ipa: "/ˈika/",
-    en: "fish",
-    id_: "ikan",
-    pos: "noun",
-    example_lio: "Ita léo ika di nggua.",
-    example_en: "We catch fish in the sea.",
-    notes: "",
-    audio: true,
-    contributor: "Petrus Wera",
-    date: new Date("2025-02-01"),
-    related: ["nggua", "léo"]
-  },
-  {
-    id: 5,
-    lio: "léo",
-    ipa: "/ˈlɛɔ/",
-    en: "to catch; to take",
-    id_: "tangkap; ambil",
-    pos: "verb",
-    example_lio: "Ata léo wawi pu'u.",
-    example_en: "The man caught the pig.",
-    notes: "Can be used for both physical catching and metaphorical 'understanding'.",
-    audio: true,
-    contributor: "Maria Sako",
-    date: new Date("2025-02-03"),
-    related: ["wawi", "ata"]
-  },
-  {
-    id: 6,
-    lio: "éo",
-    ipa: "/ˈɛɔ/",
-    en: "big; large; tall",
-    id_: "besar; tinggi",
-    pos: "adjective",
-    example_lio: "Mosa éo ana ko nggéo.",
-    example_en: "The big mountain stands tall.",
-    notes: "Precedes or follows the noun depending on dialect region.",
-    audio: false,
-    contributor: "Anna Boro",
-    date: new Date("2025-02-10"),
-    related: ["mosa", "ngé"]
-  },
-  {
-    id: 7,
-    lio: "ata",
-    ipa: "/ˈata/",
-    en: "person; human; man",
-    id_: "orang; manusia",
-    pos: "noun",
-    example_lio: "Ata éo ana tua.",
-    example_en: "That big man is old.",
-    notes: "Ata can be combined with descriptors: 'ata tua' (elder), 'ata kéca' (child).",
-    audio: true,
-    contributor: "Petrus Wera",
-    date: new Date("2025-02-18"),
-    related: ["kéca", "tua"]
-  },
-  {
-    id: 8,
-    lio: "tana",
-    ipa: "/ˈtana/",
-    en: "land; earth; soil",
-    id_: "tanah",
-    pos: "noun",
-    example_lio: "Tana ité ana ko.",
-    example_en: "Our land is good.",
-    notes: "Sacred concept in Lio cosmology — the earth is considered the mother of all life.",
-    audio: false,
-    contributor: "Yohanes Dua",
-    date: new Date("2025-03-01"),
-    related: ["mosa", "wai"]
-  },
-  {
-    id: 9,
-    lio: "kéca",
-    ipa: "/ˈkɛt͡ʃa/",
-    en: "child; young one",
-    id_: "anak; kecil",
-    pos: "noun",
-    example_lio: "Kéca ana ngée ko.",
-    example_en: "The child runs well.",
-    notes: "",
-    audio: false,
-    contributor: "Anna Boro",
-    date: new Date("2025-03-05"),
-    related: ["ata", "tua"]
-  },
-  {
-    id: 10,
-    lio: "wawi",
-    ipa: "/ˈwawi/",
-    en: "pig",
-    id_: "babi",
-    pos: "noun",
-    example_lio: "Wawi ana ko tuka.",
-    example_en: "The pig is fat.",
-    notes: "Pigs hold ceremonial significance in Lio culture, central to feasts and bride-price negotiations.",
-    audio: true,
-    contributor: "Petrus Wera",
-    date: new Date("2025-03-12"),
-    related: ["léo", "ata"]
-  },
-  {
-    id: 11,
-    lio: "ngée",
-    ipa: "/ˈŋɛɛ/",
-    en: "to run; to move quickly",
-    id_: "lari; berlari",
-    pos: "verb",
-    example_lio: "Kéca ana ngée wi.",
-    example_en: "The children run fast.",
-    notes: "",
-    audio: false,
-    contributor: "Maria Sako",
-    date: new Date("2025-03-20"),
-    related: ["kéca", "wi"]
-  },
-  {
-    id: 12,
-    lio: "tuka ité",
-    ipa: "/ˈtuka ˈitɛ/",
-    en: "our abundance; we are full",
-    id_: "kita kenyang; berkecukupan",
-    pos: "phrase",
-    example_lio: "Pé tuka ité — kami nggu mosa.",
-    example_en: "We are full — we came from the mountain.",
-    notes: "A traditional blessing phrase spoken before communal meals.",
-    audio: true,
-    contributor: "Anna Boro",
-    date: new Date("2025-04-01"),
-    related: ["ata", "tana"]
+    "id": 3,
+    "lio": "léo",
+    "ipa": "/ˈlɛɔ/",
+    "en": "to catch; to take",
+    "id_": "tangkap; ambil",
+    "pos": "verb",
+    "example_lio": "Ata léo wawi pu'u.",
+    "example_en": "The man caught the pig.",
+    "notes": "Can also mean 'to understand' metaphorically.",
+    "audio_file": "leo_petrus_2025.mp3",
+    "contributor": "Petrus Wera"
   }
 ];
 
@@ -1110,7 +969,7 @@ function renderWords(list) {
   document.getElementById('wordsCount').textContent =
     `Showing ${list.length} of ${words.length} ${list.length === 1 ? 'entry' : 'entries'}`;
   document.getElementById('totalCount').textContent = words.length;
-  document.getElementById('audioCount').textContent = words.filter(w => w.audio).length;
+  document.getElementById('audioCount').textContent = words.filter(w => w.audio_file).length;
 
   if (list.length === 0) {
     container.innerHTML = `
@@ -1151,7 +1010,7 @@ function renderWords(list) {
            <p class="detail-text">${w.id_}</p>
          </div>` : '';
 
-    const audioBtn = w.audio
+    const audioBtn = w.audio_file
       ? `<button class="icon-btn" id="play-${w.id}" onclick="toggleAudio(${w.id}, event)" title="Play pronunciation">
            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
          </button>` : '';
@@ -1191,10 +1050,11 @@ function searchRelated(term) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// ── AUDIO (simulated) ──
+// ── AUDIO (real playback) ──
 function toggleAudio(id, e) {
   e.stopPropagation();
-  const btn = document.getElementById(`play-${id}`);
+  const word = words.find(w => w.id === id);
+  if (!word || !word.audio_file) return;
 
   if (playingId === id) {
     stopAudio();
@@ -1203,17 +1063,25 @@ function toggleAudio(id, e) {
 
   stopAudio();
   playingId = id;
+
+  audioEl = new Audio(word.audio_file);
+  audioEl.play().catch(err => {
+    console.error("Audio playback failed:", err);
+    stopAudio();
+  });
+  audioEl.onended = () => stopAudio();
+
+  const btn = document.getElementById(`play-${id}`);
   btn.classList.add('playing');
   btn.innerHTML = `<div class="audio-wave"><span></span><span></span><span></span><span></span><span></span></div>`;
   btn.title = "Playing…";
-
-  // Simulate 2s playback
-  setTimeout(() => {
-    if (playingId === id) stopAudio();
-  }, 2000);
 }
 
 function stopAudio() {
+  if (audioEl) {
+    audioEl.pause();
+    audioEl = null;
+  }
   if (playingId) {
     const btn = document.getElementById(`play-${playingId}`);
     if (btn) {
